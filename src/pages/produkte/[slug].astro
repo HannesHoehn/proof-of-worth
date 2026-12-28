@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
-import ProductIllustration from '../../components/ProductIllustration.astro';
+import ProductVisual from '../../components/ProductVisual.astro';
 import ZapButton from '../../components/ZapButton.astro';
 import NostrComments from '../../components/NostrComments.astro';
 import { getCollection, render } from 'astro:content';
@@ -42,7 +42,7 @@ const kriterien = [
       <a href="/produkte" class="back-link">{t('produkt.zurueck')}</a>
       <div class="product-head__row">
         <div class="product-illustration-box">
-          <ProductIllustration slug={slug} class="product-illustration-box__svg" />
+          <ProductVisual slug={slug} class="product-illustration-box__svg" />
         </div>
         <div class="product-head__text">
           <span class={`badge ${d.einordnung === 'empfehlung' ? 'badge--empfehlung' : 'badge--diskussion'}`}>
@@ -173,6 +173,7 @@ const kriterien = [
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
   }
   .product-illustration-box__svg {
     width: 68px;

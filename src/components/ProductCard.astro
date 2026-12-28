@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import ProductIllustration from './ProductIllustration.astro';
+import ProductVisual from './ProductVisual.astro';
 import { gesamtScore, kategorieLabel } from '../lib/score';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { getLangFromUrl, useTranslations, slugOfEntryId } from '../i18n/utils';
@@ -15,7 +15,7 @@ const slug = slugOfEntryId(entry.id);
 
 <a href={getRelativeLocaleUrl(lang, `/produkte/${slug}`)} class="pcard" data-kategorie={d.kategorie} data-score={score}>
   <div class="pcard__image">
-    <ProductIllustration slug={slug} class="pcard__illustration" />
+    <ProductVisual slug={slug} class="pcard__illustration" />
   </div>
   <div class="pcard__top">
     <span class="pcard__icon"><Icon name={d.icon} size={22} /></span>

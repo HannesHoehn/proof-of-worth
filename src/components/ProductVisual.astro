@@ -1,0 +1,37 @@
+---
+// Zeigt das Produktfoto, falls eines in src/data/product-images.ts hinterlegt
+// ist, sonst die SVG-Illustration als Fallback.
+import ProductIllustration from './ProductIllustration.astro';
+import { getProductImage } from '../data/product-images';
+import { getLangFromUrl } from '../i18n/utils';
+
+interface Props {
+  slug: string;
+  /** Klasse für die Illustration (Größe) */
+  class?: string;
+}
+const { slug, class: className = '' } = Astro.props as Props;
+const lang = getLangFromUrl(Astro.url);
+const image = getProductImage(slug);
+---
+
+{image ? (
+  <img
+    class="product-photo"
+    src={`/produkte/${image.file}`}
+    alt={image.alt[lang as 'de' | 'en'] ?? image.alt.de}
+    loading="lazy"
+    decoding="async"
+  />
+) : (
+  <ProductIllustration slug={slug} class={className} />
+)}
+
+<style>
+  .product-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+</style>
